@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAI MAA KIRANA STORE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h1>JAI MAA KIRANA STORE</h1>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Reviews</a>
+        <a href="#">Contact</a>
+
+  <a href="#" onclick="toggleCart()">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </a>
+    </nav>
+</header>
+
+<section class="hero">
+<img src="Images/banner.jpg.png"
+     class="store-banner"
+     alt="JAI MAA KIRANA STORE">
+    <h2>Your Trusted Kirana Store</h2>
+
+    <p>
+        Grocery, Daily Essentials,
+        Home Delivery Available
+    </p>
+
+    <button>Order Now</button>
+</section>
+
+<!-- PRODUCTS SECTION START -->
+
+<section class="products-section">
+
+    <h2>Our Products</h2>
+
+    <input type="text"
+           id="search"
+           placeholder="Search Products..."
+           onkeyup="searchProducts()">
+<div class="categories">
+
+    <button onclick="filterProducts('all')">
+        All
+    </button>
+
+    <button onclick="filterProducts('atta')">
+        Atta & Rice
+    </button>
+
+    <button onclick="filterProducts('oil')">
+        Oil & Ghee
+    </button>
+
+    <button onclick="filterProducts('snacks')">
+        Snacks
+    </button>
+
+    <button onclick="filterProducts('drinks')">
+        Drinks
+    </button>
+
+    <button onclick="filterProducts('daily')">
+        Daily Use
+    </button>
+
+</div>
+
+    <div class="products" id="productContainer">
+
+        <div class="product-card" data-category="atta">
+            <img src="Images/atta.jpg.png" alt="Atta">
+            <h3>Aashirvaad Atta</h3>
+            <p>₹350</p>
+            <button onclick="addToCart('Aashirvaad Atta',350)">
+                Add To Cart
+            </button>
+        </div>
+ 
+<div class="product-card" data-category="daily">
+    <img src="Images/salt.jpg.png" alt="Salt">
+    <h3>Tata Salt</h3>
+    <p>₹30</p>
+    <button onclick="addToCart('Tata Salt',30)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="daily">
+    <img src="Images/sugar.jpg.png" alt="Sugar">
+    <h3>Sugar</h3>
+    <p>₹45</p>
+    <button onclick="addToCart('Sugar',45)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="daily">
+    <img src="Images/tea.jpg.png" alt="Tea">
+    <h3>Tata Tea</h3>
+    <p>₹220</p>
+    <button onclick="addToCart('Tata Tea',220)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="snacks">
+    <img src="Images/parleg.jpg.png" alt="Parle G">
+    <h3>Parle-G</h3>
+    <p>₹10</p>
+    <button onclick="addToCart('Parle-G',10)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="snacks">
+    <img src="Images/maggi.jpg.png" alt="Maggi">
+    <h3>Maggi</h3>
+    <p>₹15</p>
+    <button onclick="addToCart('Maggi',15)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="daily">
+    <img src="Images/lux.jpg.png" alt="Lux Soap">
+    <h3>Lux Soap</h3>
+    <p>₹40</p>
+    <button onclick="addToCart('Lux Soap',40)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="daily">
+    <img src="Images/surf.jpg.png" alt="Surf Excel">
+    <h3>Surf Excel</h3>
+    <p>₹120</p>
+    <button onclick="addToCart('Surf Excel',120)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="drinks">
+    <img src="Images/coke.jpg.png" alt="Coca Cola">
+    <h3>Coca Cola</h3>
+    <p>₹40</p>
+    <button onclick="addToCart('Coca Cola',40)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="atta">
+    <img src="Images/moongdal.jpg.png" alt="Moong Dal">
+    <h3>Moong Dal</h3>
+    <p>₹110</p>
+    <button onclick="addToCart('Moong Dal',110)">
+        Add To Cart
+    </button>
+</div>
+
+<div class="product-card" data-category="atta">
+    <img src="Images/toordal.jpg.png" alt="Toor Dal">
+    <h3>Toor Dal</h3>
+    <p>₹130</p>
+    <button onclick="addToCart('Toor Dal',130)">
+        Add To Cart
+    </button>
+</div>
+
+        <div class="product-card" data-category="atta">
+            <img src="Images/rice.jpg.png" alt="Rice">
+            <h3>Basmati Rice</h3>
+            <p>₹120</p>
+            <button onclick="addToCart('Basmati Rice',120)">
+                Add To Cart
+            </button>
+        </div>
+
+        <div class="product-card" data-category="oil">
+            <img src="Images/oil.jpg.png" alt="Oil">
+            <h3>Do Phool Oil</h3>
+            <p>₹180</p>
+            <button onclick="addToCart('Do Phool Oil',180)">
+                Add To Cart
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTS SECTION END -->
+<div id="cartPanel" class="cart-panel">
+
+    <h2>Your Cart</h2>
+
+    <ul id="cartItems"></ul>
+  <input type="text"
+       id="customerName"
+       placeholder="Customer Name">
+
+<input type="tel"
+       id="customerMobile"
+       placeholder="Mobile Number">
+
+<textarea id="customerAddress"
+          placeholder="Delivery Address"></textarea>
+
+    <h3>Total: ₹<span id="totalPrice">0</span></h3>
+
+    <button onclick="generateBill()">
+        Generate Bill
+    </button>
+
+    <button class="whatsapp-btn"
+            onclick="sendWhatsAppOrder()">
+        WhatsApp Order
+    </button>
+
+</div>
+
+</div>
+
+<section class="reviews-section">
+
+    <h2>Customer Reviews</h2>
+
+<div class="review-form">
+
+    <h3>Write Your Review</h3>
+
+    <input type="text"
+           id="reviewName"
+           placeholder="Your Name">
+
+    <textarea id="reviewText"
+              placeholder="Write your review"></textarea>
+
+    <select id="reviewRating">
+        <option value="⭐">1 Star</option>
+        <option value="⭐⭐">2 Star</option>
+        <option value="⭐⭐⭐">3 Star</option>
+        <option value="⭐⭐⭐⭐">4 Star</option>
+        <option value="⭐⭐⭐⭐⭐">5 Star</option>
+    </select>
+
+    <button onclick="addReview()">
+        Submit Review
+    </button>
+
+</div>
+
+    <div class="reviews-container" id="reviewsContainer">
+
+        <div class="review-card">
+            ⭐⭐⭐⭐⭐
+            <p>
+                Bahut acchi service aur fast home delivery.
+            </p>
+            <h4>- Rahul Sharma</h4>
+        </div>
+
+        <div class="review-card">
+            ⭐⭐⭐⭐⭐
+            <p>
+                Products ki quality bahut acchi hai.
+            </p>
+            <h4>- Pooja Verma</h4>
+        </div>
+
+        <div class="review-card">
+            ⭐⭐⭐⭐⭐
+            <p>
+                Reasonable price aur friendly service.
+            </p>
+            <h4>- Aman Patel</h4>
+        </div>
+
+    </div>
+</section>
+<section class="features">
+
+    <div class="box">
+        🚚 Home Delivery
+    </div>
+
+    <div class="box">
+        💵 Cash Payment
+    </div>
+
+    <div class="box">
+        ⭐ Quality Products
+    </div>
+
+</section>
+
+<section class="contact-section">
+
+    <h2>Contact Us</h2>
+
+    <div class="contact-box">
+
+        <p>🏪 JAI MAA KIRANA STORE</p>
+
+        <p>📍 Near Durga Mandir</p>
+
+        <p>📞 8962660881</p>
+
+        <p>🚚 Home Delivery Available</p>
+
+        <p>💵 Cash Payment Only</p>
+
+        <p>🕒 Open: 7:00 AM - 10:00 PM</p>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>
+        Near Durga Mandir |
+        8962660881
+    </p>
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
